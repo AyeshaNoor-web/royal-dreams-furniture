@@ -6,7 +6,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import MobileTabBar from "@/components/site/MobileTabBar";
 import { categoriesInGroup, groups } from "@/lib/gallery";
 import ChatWidget from "@/components/chat/ChatWidget";
-import { SITE } from "@/lib/site";
+import { SITE, areas } from "@/lib/site";
 
 // Fonts are bundled in app/fonts: fetching Google Fonts at build time has stalled builds on the development machine.
 const display = localFont({
@@ -45,7 +45,24 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
+  // The business serves the UAE only: tell search engines where it is.
   alternates: { canonical: SITE.url },
+  other: { "geo.region": "AE", "geo.placename": SITE.showroom.city + ", United Arab Emirates", "distribution": "United Arab Emirates" },
+};
+
+// Tells Google where the business is and which Emirates it serves, so the site is shown to people searching there.
+const businessLd = {
+  "@context": "https://schema.org",
+  "@type": "FurnitureStore",
+  "@id": SITE.url + "/#business",
+  name: SITE.name,
+  url: SITE.url,
+  image: SITE.url + "/og-image.jpg",
+  telephone: "+" + SITE.phones[0].intl,
+  currenciesAccepted: "AED",
+  address: { "@type": "PostalAddress", addressLocality: SITE.showroom.city, addressRegion: SITE.showroom.city, addressCountry: "AE" },
+  areaServed: [{ "@type": "Country", name: "United Arab Emirates" }, ...[...areas.near.places, ...areas.far.places].map((name) => ({ "@type": "City", name }))],
+  sameAs: SITE.instagramAccounts.map((a) => a.url),
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#6B5344" };
@@ -57,8 +74,9 @@ const menu: MenuGroup[] = groups.map((g) => ({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable + " " + body.variable}>
+    <html lang="en-AE" className={display.variable + " " + body.variable}>
       <body className="bg-beige font-dm text-charcoal antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessLd) }} />
         <a href="#main" className="skip-link">Skip to content</a>
         <Header menu={menu} />
         <main id="main">{children}</main>

@@ -99,7 +99,7 @@ const extraIntents: Intent[] = [
     kind: "price",
     priority: 2,
     keywords: ["price", "pricing", "cost", "how much", "aed", "dirham", "dhs", "expensive", "cheap", "rate", "quotation", "quote", "afford", "payment", "pay", "instalment", "installment", "discount", "offer", "deal", "budget", "kitna", "كم", "السعر", "سعر"],
-    answer: "We do not list prices, because every piece is made to your room's size and your choice of finish. For fitted wardrobes and walk-in closets the budget calculator gives a starting figure from your wall size. For anything else, send a photo of the room and rough sizes on WhatsApp and the team replies within a working day with first ideas and a rough budget. A fixed quotation follows the free site measurement, and nothing is built until you approve it.",
+    answer: "We do not list prices, because every piece is made to your room's size and your choice of finish. The budget calculator gives a starting budget for most of what we make, including sofas, beds, wardrobes, media walls, dining sets and curtains. For an exact figure, send a photo of the room and rough sizes on WhatsApp and the team replies within a working day with first ideas and a rough budget. A fixed quotation follows the free site measurement, and nothing is built until you approve it.",
     link: WA("Hello, I would like a quotation. Here is a photo of my room and the rough sizes."),
   },
   {
@@ -168,7 +168,7 @@ const extraIntents: Intent[] = [
     kind: "faq",
     priority: 3,
     keywords: ["calculator", "budget calculator", "calculate", "estimate my budget", "estimator", "per square metre", "per sq m", "square metre", "sqm", "starting price", "starting figure"],
-    answer: "The budget calculator gives a starting figure for fitted wardrobes and walk-in closets: enter the width and height of the wall and choose a door type. For every other piece it shows what the price depends on, and the exact quotation follows the free visit.",
+    answer: "The budget calculator gives a starting budget in AED for sofas, beds, wardrobes, walk-in closets, dressing tables, media walls, coffee tables, dining sets, curtains and wallpaper. Choose what you need and set its size or number. The exact quotation follows the free visit.",
     link: { label: "Open the budget calculator", href: "/pricing" },
   },
   {

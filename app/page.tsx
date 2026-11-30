@@ -69,7 +69,7 @@ export default function HomePage() {
 
       <section id="estimate" className="scroll-mt-24 py-section-sm lg:py-section" aria-labelledby="est-h">
         <div className="wrap">
-          <SectionHead title={<span id="est-h">Estimate your budget</span>} lede="Choose what you need. Where we have a published rate you get a starting figure straight away; for everything else you see exactly what the price depends on." />
+          <SectionHead title={<span id="est-h">Estimate your budget</span>} lede="Choose what you need, then set its size or number to see a starting budget in AED." />
           <div className="mt-10"><Estimator items={estimatorItems} initial="fitted-wardrobes" /></div>
           <p className="mt-5 text-center font-dm text-base text-taupe">Your exact quotation follows a free home visit.</p>
         </div>

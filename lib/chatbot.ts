@@ -130,7 +130,7 @@ const priceFor = (slug: string): Reply | null => {
   const title = c.title.toLowerCase();
   if (priceOf(slug)) {
     return {
-      text: `For ${title} the budget calculator gives a starting figure: enter the width and height of the wall and choose a door type. The price also depends on: ${q.depends.join("; ").toLowerCase()}. The fixed quotation follows the free site measurement.`,
+      text: `For ${title} the budget calculator shows a starting budget in AED straight away. The final price also depends on: ${q.depends.join("; ").toLowerCase()}. The fixed quotation follows the free site measurement.`,
       link: { label: "Open the budget calculator", href: "/pricing" },
       topic: slug,
     };

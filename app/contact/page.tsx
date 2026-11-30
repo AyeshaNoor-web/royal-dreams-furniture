@@ -9,6 +9,7 @@ import { SITE, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Book a free home consultation with Modern Furniture Collection. WhatsApp, Instagram or email enquiry for made-to-measure furniture across the UAE.",
+  alternates: { canonical: "/contact" },
 };
 
 const checklist = [

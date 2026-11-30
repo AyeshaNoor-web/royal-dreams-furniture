@@ -66,7 +66,7 @@ export default async function CollectionPage({ params }: Props) {
 
       <section id="price" className="scroll-mt-24 bg-mist py-section-sm lg:py-section" aria-labelledby="price-h">
         <div className="wrap">
-          <SectionHead eyebrow="Price guide" title={<span id="price-h">{price ? "Calculate your budget" : "How " + cat.title.toLowerCase() + " are priced"}</span>} lede={price ? "Set the size of your wall and the door type. The exact quotation follows a free measurement." : "No shelf price, because nothing comes off a shelf. Here is what moves the figure and how to get one quickly."} />
+          <SectionHead eyebrow="Price guide" title={<span id="price-h">{price ? "Calculate your budget" : "How " + cat.title.toLowerCase() + " are priced"}</span>} lede={price ? "See a starting budget in AED straight away. The exact quotation follows a free measurement." : "No shelf price, because nothing comes off a shelf. Here is what moves the figure and how to get one quickly."} />
           <div className="mx-auto mt-10 max-w-4xl">
             <Estimator items={estimatorItems.filter((i) => i.slug === cat.slug)} />
           </div>

@@ -16,7 +16,7 @@ import { WHATSAPP_LINK } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Budget calculator",
-  description: "Starting prices for fitted wardrobes and walk-in closets per square metre, and what the price of every other made-to-measure piece depends on. Free home visit and written quotation across the UAE.",
+  description: "Work out a starting budget in AED for a made-to-measure sofa, bed, wardrobe, walk-in closet, TV media wall, dining set, curtains and more. Free home visit and written quotation across the UAE.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -26,7 +26,7 @@ export default function PricingPage() {
   const unpriced = categories.filter((c) => !priceOf(c.slug));
   return (
     <>
-      <PageHeader title="Calculate your budget" intro="Enter the size of your wardrobe or closet wall and choose the doors to see a starting budget. Everything else we make is measured for free and quoted in writing." crumbs={[{ label: "Budget calculator" }]}>
+      <PageHeader title="Calculate your budget" intro="Choose what you need and see a starting budget in AED straight away. Your exact quotation follows a free home visit." crumbs={[{ label: "Budget calculator" }]}>
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href="#estimate" className="btn-dark">Open the calculator</a>
           <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn-line"><WhatsAppIcon className="h-4 w-4 text-[#128C4B]" /> Discuss on WhatsApp</a>
@@ -35,14 +35,14 @@ export default function PricingPage() {
 
       <section id="estimate" className="scroll-mt-24 py-section-sm lg:py-section" aria-labelledby="est-h">
         <div className="wrap">
-          <SectionHead title={<span id="est-h">Budget calculator</span>} lede="Choose what you need. For wardrobes and walk-in closets, set the wall size and the doors." />
+          <SectionHead title={<span id="est-h">Budget calculator</span>} lede="Choose what you need, then set its size or number. All figures are starting prices in AED." />
           <div className="mt-10"><Estimator items={estimatorItems} /></div>
         </div>
       </section>
 
-      <section className="py-section-sm lg:py-section" aria-labelledby="all-h">
+      {unpriced.length > 0 && <section className="py-section-sm lg:py-section" aria-labelledby="all-h">
         <div className="wrap">
-          <SectionHead align="left" eyebrow="Everything else" title={<span id="all-h">Quoted after a free visit</span>} lede="These pieces are made to your sizes, fabrics and finishes, so the figure follows the measurement. Send a photo and rough sizes for a first number within a working day." />
+          <SectionHead align="left" eyebrow="Everything else" title={<span id="all-h">Quoted after a free visit</span>} lede="These are made to the size of your walls, so the figure follows the measurement. Send a photo and rough sizes for a first number within a working day." />
           <ul className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {unpriced.map((c) => {
               const f = factorsOf(c.slug);
@@ -70,7 +70,7 @@ export default function PricingPage() {
             })}
           </ul>
         </div>
-      </section>
+      </section>}
 
       <FaqBlock faqs={priceFaqs.length ? priceFaqs : faqs} title="Questions about price" lede="What is free, what is not, and when you commit." />
       <ReadyBand />
