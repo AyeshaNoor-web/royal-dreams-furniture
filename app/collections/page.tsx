@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHeader from "@/components/shared/PageHeader";
 import CategoryCard from "@/components/site/CategoryCard";
@@ -6,11 +7,11 @@ import { ReadyBand } from "@/components/site/Sections";
 import { toCategoryCard } from "@/lib/cards";
 import { categoriesInGroup, groups } from "@/lib/gallery";
 
-export const metadata: Metadata = {
-  title: "Products",
+export const metadata: Metadata = pageMeta({
+  title: "Made-to-measure furniture collections in the UAE",
   description: "Sofas, beds, dining tables, curtains, wardrobes, walk-in closets, media walls and wall paneling, made to measure in the UAE. Browse by room and open any design for photos and a quote.",
-  alternates: { canonical: "/collections" },
-};
+  path: "/collections",
+});
 
 export default function CollectionsPage() {
   return (

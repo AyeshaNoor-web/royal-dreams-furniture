@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/shared/PageHeader";
@@ -14,11 +15,11 @@ import { factorsOf, priceOf } from "@/lib/pricing";
 import { quoteHref } from "@/lib/quote-link";
 import { WHATSAPP_LINK } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Budget calculator",
+export const metadata: Metadata = pageMeta({
+  title: "Budget calculator: furniture starting prices in AED",
   description: "Work out a starting budget in AED for a made-to-measure sofa, bed, wardrobe, walk-in closet, TV media wall, dining set, curtains and more. Free home visit and written quotation across the UAE.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+});
 
 const priceFaqs = faqs.filter((f) => /price|free|visit|changes/i.test(f.q));
 

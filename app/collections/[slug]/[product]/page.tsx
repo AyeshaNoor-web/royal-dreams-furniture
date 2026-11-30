@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ld, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -25,12 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, product } = await params;
   const p = getProduct(slug, product);
   if (!p) return {};
-  return {
-    title: p.title + " | " + p.category.title,
-    description: p.line + " Made to measure by " + SITE.name + " and fitted across the UAE.",
-    alternates: { canonical: p.href },
-    openGraph: { images: [{ url: p.cover.src, alt: p.cover.alt }] },
-  };
+  return pageMeta({
+    title: p.title + " | " + p.category.title + " UAE",
+    description: p.line + " Made to measure by " + SITE.name + " and fitted across Dubai, Sharjah, Abu Dhabi and all Emirates.",
+    path: p.href,
+    image: { url: p.cover.src, alt: p.cover.alt },
+  });
 }
 
 const steps = [
@@ -60,20 +61,19 @@ export default async function ProductPage({ params }: Props) {
   ];
   const ask = whatsappLink("Hello, I like this design on your website: " + p.title + " (" + SITE.url + p.href + "). Could you make something like it for my room?");
 
-  const ld = {
+  // The photos of this piece, so they can appear in image search with the right page behind them.
+  const galleryLd = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-      { "@type": "ListItem", position: 2, name: "Products", item: SITE.url + "/collections" },
-      { "@type": "ListItem", position: 3, name: cat.title, item: SITE.url + "/collections/" + cat.slug },
-      { "@type": "ListItem", position: 4, name: p.title, item: SITE.url + p.href },
-    ],
+    "@type": "ImageGallery",
+    name: p.title,
+    description: p.line,
+    url: SITE.url + p.href,
+    image: p.photos.map((i) => ({ "@type": "ImageObject", contentUrl: SITE.url + i.src, name: i.alt, width: i.w, height: i.h })),
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(galleryLd)} />
       <section className="pb-section-sm pt-6 lg:pt-8">
         <div className="wrap">
           <Breadcrumbs items={[{ label: "Products", href: "/collections" }, { label: cat.title, href: "/collections/" + cat.slug }, { label: p.title }]} />

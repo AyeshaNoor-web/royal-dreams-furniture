@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { breadcrumbLd, ld } from "@/lib/seo";
 
 export interface Crumb {
   label: string;
@@ -12,6 +13,7 @@ export default function Breadcrumbs({ items, tone = "light" }: { items: Crumb[];
   const hover = tone === "dark" ? "hover:text-white" : "hover:text-charcoal";
   return (
     <nav aria-label="Breadcrumb">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(breadcrumbLd(items))} />
       <ol className={"flex flex-wrap items-center gap-x-2 gap-y-1 font-dm text-[13px] " + base}>
         <li><Link href="/" className={"underline-offset-4 hover:underline " + hover}>Home</Link></li>
         {items.map((c, i) => (

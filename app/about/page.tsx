@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import PageHeader from "@/components/shared/PageHeader";
 import { Process, ReadyBand } from "@/components/site/Sections";
 import { pick } from "@/lib/gallery";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  title: "About our Dubai workshop and Sharjah showroom",
   description: "Modern Furniture Collection is a Dubai workshop, with a showroom in Al Butina, Sharjah, creating made-to-measure sofas, beds, dining tables, curtains, wardrobes and media walls for homes across the UAE.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const values = [
   { title: "Made to your measurements", desc: "We measure your rooms before anything is drawn, so wardrobes run floor to ceiling, sofas fit the wall they were made for and nothing is forced into place." },

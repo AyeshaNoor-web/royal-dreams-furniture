@@ -9,7 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: SITE.url + p,
     lastModified: now,
   }));
-  const cats = categories.map((c) => ({ url: SITE.url + "/collections/" + c.slug, lastModified: now }));
-  const items = products.map((p) => ({ url: SITE.url + p.href, lastModified: now }));
+  // Photos are listed with their page so they can be found in image search.
+  const cats = categories.map((c) => ({ url: SITE.url + "/collections/" + c.slug, lastModified: now, images: [SITE.url + c.cover.src] }));
+  const items = products.map((p) => ({ url: SITE.url + p.href, lastModified: now, images: p.photos.map((i) => SITE.url + i.src) }));
   return [...pages, ...cats, ...items];
 }

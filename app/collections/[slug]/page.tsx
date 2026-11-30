@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { collectionDescription, collectionTitle, ld, pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/shared/PageHeader";
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cat = getCategory(slug);
   if (!cat) return {};
-  return { title: cat.title, description: cat.description, alternates: { canonical: "/collections/" + cat.slug }, openGraph: { images: [{ url: cat.cover.src, alt: cat.cover.alt }] } };
+  return pageMeta({ title: collectionTitle(cat.slug, cat.title), description: collectionDescription(cat.short), path: "/collections/" + cat.slug, image: { url: cat.cover.src, alt: cat.cover.alt } });
 }
 
 export default async function CollectionPage({ params }: Props) {
@@ -44,8 +46,18 @@ export default async function CollectionPage({ params }: Props) {
   const types = (cat.types ?? []).filter((t) => list.some((p) => p.type === t.slug)).map((t) => ({ id: t.slug, label: t.title }));
   const ask = whatsappLink("Hello, I am interested in your " + cat.title.toLowerCase() + ". Could we discuss my room?");
 
+  // The designs on this page, as a list search engines can read.
+  const listLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: cat.title,
+    numberOfItems: list.length,
+    itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, url: SITE.url + p.href, image: SITE.url + p.cover.src })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(listLd)} />
       <PageHeader eyebrow={group.title} title={cat.title} intro={cat.description} crumbs={[{ label: "Products", href: "/collections" }, { label: cat.title }]}>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link href={quoteHref({ item: cat.slug })} className="btn-dark">Get a free quote</Link>

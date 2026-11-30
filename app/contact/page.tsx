@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/shared/PageHeader";
 import ContactForm from "@/components/contact/ContactForm";
 import Reveal from "@/components/motion/Reveal";
@@ -6,11 +7,11 @@ import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 import { SITE, whatsappLink } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMeta({
+  title: "Contact us for a free home visit in the UAE",
   description: "Book a free home consultation with Modern Furniture Collection. WhatsApp, Instagram or email enquiry for made-to-measure furniture across the UAE.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const checklist = [
   "A photo or two of the room, from the doorway if you can",

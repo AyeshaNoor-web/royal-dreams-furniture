@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import QuoteWizard, { type DesignRef } from "@/components/site/QuoteWizard";
 import { products } from "@/lib/products";
 import { SITE, WHATSAPP_LINK } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Get a free quote",
+export const metadata: Metadata = pageMeta({
+  title: "Get a free furniture quote in the UAE",
   description: "Three short steps: what you need, where the room is, and who to reply to. Your brief opens in WhatsApp and we answer within a working day. Home visit and quotation are free.",
-  alternates: { canonical: "/quote" },
-};
+  path: "/quote",
+});
 
 const designs: DesignRef[] = products.map((p) => ({ slug: p.slug, id: p.id, title: p.title, category: p.category.title, src: p.cover.src, href: p.href }));
 
