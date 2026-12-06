@@ -74,6 +74,7 @@ export default function SiteFooter() {
         <div className="wrap flex flex-col gap-2 py-6 font-dm text-[13px] text-white/50 sm:flex-row sm:items-center sm:gap-8 lg:pr-36">
           <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
           <p>Your quotation follows a free home measurement.</p>
+          <p className="sm:ml-auto">Powered by <a href="https://techbuilds.io" target="_blank" rel="noopener" className="text-white/75 underline-offset-4 hover:text-white hover:underline">techbuilds.io</a></p>
         </div>
       </div>
     </footer>
