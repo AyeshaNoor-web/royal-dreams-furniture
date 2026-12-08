@@ -71,7 +71,7 @@ async function ask(key: string, model: string, messages: { role: string; content
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 500 }),
+    body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500 }),
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) return res.status;
