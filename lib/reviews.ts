@@ -18,22 +18,3 @@ export interface Review {
 }
 
 export const reviews: Review[] = [];
-
-/**
- * Customers the business has made furniture for, in the business's own words: a name and what was made.
- * These are NOT quotations. Nothing here may be worded as if the customer said it. When a customer's real
- * words arrive, add them to `reviews` above and the section shows those instead.
- * Supplied by the client, 27 Dec 2026.
- */
-export interface Customer {
-  name: string;
-  made: string;
-}
-
-export const customers: Customer[] = [
-  { name: "Hafeez Ahmed", made: "Sofa" },
-  { name: "Ayesha", made: "Curtains" },
-  { name: "Nafees", made: "Kids' bedroom furniture" },
-  { name: "Haji Abdullah", made: "L-shaped sofa for the drawing room" },
-  { name: "Zoha", made: "Complete room interior" },
-];
