@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+const LEADS_EMAIL = "modernfurniturecollection1@gmail.com";
+
 interface Payload {
   type?: "enquiry" | "newsletter";
   name?: string;
@@ -37,7 +39,8 @@ export async function POST(req: Request) {
   if (clean(body.company)) return NextResponse.json({ ok: true, delivered: false });
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
+  // Enquiries go to the business inbox; CONTACT_TO_EMAIL in the hosting settings overrides it.
+  const to = process.env.CONTACT_TO_EMAIL || LEADS_EMAIL;
   const configured = Boolean(apiKey && to);
 
   // Newsletter: email only
