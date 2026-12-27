@@ -4,7 +4,7 @@ import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import ProductCard, { type CardItem } from "./ProductCard";
 import type { CategoryCardItem } from "@/lib/cards";
 import { pick, type GalleryImage } from "@/lib/gallery";
-import { reviews } from "@/lib/reviews";
+import { customers, reviews } from "@/lib/reviews";
 import { APPOINTMENT_LINK, SITE, WHATSAPP_LINK } from "@/lib/site";
 
 /** Section heading used down the home page: a title and one plain line, left aligned, with an optional link on the right. */
@@ -267,7 +267,25 @@ export function StartOptions() {
 
 /** What clients said. Renders nothing until real reviews are added to lib/reviews.ts. */
 export function HappyCustomers() {
-  if (reviews.length === 0) return null;
+  if (reviews.length === 0 && customers.length === 0) return null;
+  // No quotations yet: name the customers and what was made for them, in our own words.
+  if (reviews.length === 0) {
+    return (
+      <section className="bg-sand py-section-sm lg:py-section" aria-labelledby="reviews-h">
+        <div className="wrap">
+          <Head id="reviews-h" title="Our happy customers" line="Some of the families we have made furniture for." />
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+            {customers.map((c) => (
+              <li key={c.name} className="rounded-lg bg-beige-light p-6">
+                <p className="font-serif text-xl text-charcoal">{c.name}</p>
+                <p className="mt-2 font-dm text-[16px] leading-relaxed text-taupe">{c.made}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="bg-sand py-section-sm lg:py-section" aria-labelledby="reviews-h">
       <div className="wrap">
