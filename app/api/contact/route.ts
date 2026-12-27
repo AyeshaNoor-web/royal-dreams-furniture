@@ -33,6 +33,14 @@ async function send(apiKey: string, to: string, subject: string, text: string, r
   return res.ok;
 }
 
+/** Health check: says whether the email key is present and which build is running. Never shows the key. */
+export function GET() {
+  return NextResponse.json(
+    { emailKey: Boolean(process.env.RESEND_API_KEY), build: (process.env.VERCEL_GIT_COMMIT_SHA ?? "local").slice(0, 7), env: process.env.VERCEL_ENV ?? "local" },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
+
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as Payload | null;
   if (!body) return NextResponse.json({ ok: false, error: "Invalid body" }, { status: 400 });
