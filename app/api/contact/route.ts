@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
 const LEADS_EMAIL = "modernfurniturecollection1@gmail.com";
+// The domain is verified in Resend (27 Dec 2026), so mail is sent from the site's own address.
+const FROM_EMAIL = "Modern Furniture Collection <enquiries@modernfurniturecollection.online>";
 
 interface Payload {
   type?: "enquiry" | "newsletter";
@@ -21,7 +23,7 @@ async function send(apiKey: string, to: string, subject: string, text: string, r
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL ?? "Modern Furniture Collection <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM_EMAIL || FROM_EMAIL,
       to: [to],
       ...(replyTo ? { reply_to: replyTo } : {}),
       subject,
